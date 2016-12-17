@@ -5,8 +5,6 @@ In our product elCinema V3 we are doing SSO with the same way in the [official d
 
 Our Scenario is a little bit different as we need this all done in the **core** server side after our normal user login from the **elCinemaV3** and don't need to go to the forum to login so we need to initiate the same scenario that done when clicking on the login button in the forum.
 
-You will find all our code in the core in `users_controller.rb` under `forumsso` API [here](https://github.com/damlag/elcinema-core/blob/master/app/controllers/api/users_controller.rb)
-
 **We did this through the following steps:**
 
 We create a [plugin "elcinema_sso"](https://github.com/MustafaZain/elcinema-sso) in **discourse** that clone the "/session/sso" API which generates the (PAYLOAD and SIGNATURE).
@@ -28,7 +26,7 @@ You can find this code [here](https://github.com/MustafaZain/elcinema-sso/blob/m
 ***
 
 
-And in [app/controllers/api/users_controller.rb#forum_sso](https://github.com/damlag/elcinema-core/blob/master/app/controllers/api/users_controller.rb#L51), we extracted the Payload "query".
+And in our server side API, we extracted the Payload "query" as the following:
 
 ```
 query = URI.parse(JSON.parse(Faraday.get("#{ENV["FORUM_API_URL"]}session/elcinema_sso?return_path=/").body)["url"]).query
@@ -85,8 +83,7 @@ _Notice: the original code can be changed Any time so we need to update or plugi
 
 ***
 
-Now we have the user details and the cookies too in [that response](https://github.com/damlag/elcinema-core/blob/master/app/controllers/api/users_controller.rb#L60)
-
+Now we can get the user details and the cookies too through the following line:
 ```
 response = Faraday.get(sso.to_url("#{ENV["FORUM_API_URL"]}session/elcinema_sso_login"))
 ```
