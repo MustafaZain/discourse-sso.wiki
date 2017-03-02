@@ -7,7 +7,7 @@ Our Scenario is a little bit different as we need this all done in the **core** 
 
 **We did this through the following steps:**
 
-We create a [plugin "elcinema_sso"](https://github.com/MustafaZain/elcinema-sso) in **discourse** that clone the "/session/sso" API which generates the (PAYLOAD and SIGNATURE).
+We create a [plugin "elcinema_sso"](https://github.com/MustafaZain/discourse-sso) in **discourse** that clone the "/session/sso" API which generates the (PAYLOAD and SIGNATURE).
 
 So, that plugin creates an API "/session/elcinema_soo" which do the same behavior in the original API but rather than redirection to the "sso_url" with the generated parameters, we change that behavior to return the URL as a json reply.
 
@@ -20,7 +20,7 @@ So, that plugin creates an API "/session/elcinema_soo" which do the same behavio
     end
 ```
 
-You can find this code [here](https://github.com/MustafaZain/elcinema-sso/blob/master/plugin.rb#L18)
+You can find this code [here](https://github.com/MustafaZain/discourse-sso/blob/master/plugin.rb#L18)
 
 
 ***
@@ -61,7 +61,7 @@ _But wait, We said before we need to do everything in the behind while user is l
 
 **So our solution was to get that cookies and set it manually during setting our normal session while user is logging in.**
 
-So that needs a change in **discourse**, that's why we do [another API in our plugin](https://github.com/MustafaZain/elcinema-sso/blob/master/plugin.rb#L18) called `session/elcinema_sso_login` which is a clone of the original API `session/sso_login` inside **discourse** and do the same behavior of the original one except we replace any redirection with a json response contains needed data to set the cookies in the client side or any error message.
+So that needs a change in **discourse**, that's why we do [another API in our plugin](https://github.com/MustafaZain/discourse-sso/blob/master/plugin.rb#L18) called `session/elcinema_sso_login` which is a clone of the original API `session/sso_login` inside **discourse** and do the same behavior of the original one except we replace any redirection with a json response contains needed data to set the cookies in the client side or any error message.
 
 ```
       if user = sso.lookup_or_create_user
@@ -76,7 +76,7 @@ So that needs a change in **discourse**, that's why we do [another API in our pl
         render text: I18n.t("sso.not_found"), status: 500
       end
 ```
-you can find this code [here](https://github.com/MustafaZain/elcinema-sso/blob/master/plugin.rb#L43) also the original `sso_login` API in the original discourse repository [here](https://github.com/discoursehosting/discourse/blob/master/app/controllers/session_controller.rb#L93)
+you can find this code [here](https://github.com/MustafaZain/discourse-sso/blob/master/plugin.rb#L43) also the original `sso_login` API in the original discourse repository [here](https://github.com/discoursehosting/discourse/blob/master/app/controllers/session_controller.rb#L93)
 
 _Notice: the original code can be changed Any time so we need to update or plugin to match the original code._
 
